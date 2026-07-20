@@ -13,10 +13,10 @@
       "type": "@n8n/n8n-nodes-langchain.chatTrigger",
       "typeVersion": 1.4,
       "position": [
-        -1648,
-        144
+        -1088,
+        288
       ],
-      "id": "da3892c8-0d06-4da4-9c14-e1d0c0318d59",
+      "id": "9aba5412-8cf9-42af-b87c-ae256d325ded",
       "name": "When chat message received",
       "webhookId": "046b3b4a-863c-405d-a866-a1b2e6fd5ed1"
     },
@@ -29,39 +29,11 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -736,
-        160
+        -128,
+        336
       ],
-      "id": "4f1139af-91c1-434b-9867-8fd78ebbb1b4",
+      "id": "b9c03a43-7286-4c67-92d1-d70c1375919d",
       "name": "AI Agent"
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "value": "qwen/qwen3.5-2b",
-          "mode": "list",
-          "cachedResultName": "qwen/qwen3.5-2b"
-        },
-        "responsesApiEnabled": false,
-        "options": {
-          "temperature": 0.2
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        -208,
-        320
-      ],
-      "id": "a54c7c4f-0745-4f26-8101-9aeed3e8432f",
-      "name": "OpenAI Chat Model",
-      "credentials": {
-        "openAiApi": {
-          "id": "fWnf1kXn4POH1SWL",
-          "name": "LLM Studio Model"
-        }
-      }
     },
     {
       "parameters": {
@@ -70,31 +42,11 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -704,
-        336
+        -128,
+        544
       ],
-      "id": "e934543f-9e38-4055-904e-c2e33270fc79",
+      "id": "4224fbf7-69b0-4805-95f5-c56df83338ed",
       "name": "Simple Memory"
-    },
-    {
-      "parameters": {
-        "model": "text-embedding-nomic-embed-text-v1.5",
-        "options": {}
-      },
-      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
-      "typeVersion": 1.2,
-      "position": [
-        -736,
-        560
-      ],
-      "id": "aa9a2ddc-d816-4b5f-9f2f-6d1bd8d3e7e1",
-      "name": "Embeddings OpenAI",
-      "credentials": {
-        "openAiApi": {
-          "id": "fWnf1kXn4POH1SWL",
-          "name": "LLM Studio Model"
-        }
-      }
     },
     {
       "parameters": {
@@ -111,10 +63,10 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.2,
       "position": [
-        -528,
-        336
+        32,
+        528
       ],
-      "id": "0cc0edf2-444f-48a3-9093-67cad962136f",
+      "id": "684fa165-397f-4ffd-a7b8-ff3add3dbf9f",
       "name": "Query Data Tool"
     },
     {
@@ -135,12 +87,12 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.2,
       "position": [
-        -1872,
-        384
+        -1376,
+        672
       ],
-      "id": "d6d1b2c6-a1d3-4e4e-a1ce-b47d4a92a083",
+      "id": "13a9e20d-f0ee-4401-89be-34598fe17b62",
       "name": "Upload your file here",
-      "webhookId": "ac03ccea-d144-40a7-bb44-0fce7322b37c"
+      "webhookId": "ced0f3a8-1b9e-47a4-8658-d673d6321246"
     },
     {
       "parameters": {
@@ -150,10 +102,10 @@
       "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
       "typeVersion": 1.1,
       "position": [
-        -1344,
-        592
+        -848,
+        880
       ],
-      "id": "df9de059-5847-4d00-a52f-cf71acfd14ae",
+      "id": "52146a55-2d9e-4b14-a2bc-b4d6c181bf80",
       "name": "Default Data Loader"
     },
     {
@@ -169,10 +121,10 @@
       "type": "@n8n/n8n-nodes-langchain.vectorStoreInMemory",
       "typeVersion": 1.2,
       "position": [
-        -1488,
-        384
+        -992,
+        672
       ],
-      "id": "cc5e406d-7d95-44d9-854f-2e8711d5e0b8",
+      "id": "dd00acdf-9d70-4903-bc78-3ece051b6a1f",
       "name": "Insert Data to Store"
     },
     {
@@ -183,23 +135,23 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.1,
       "position": [
-        -1168,
-        -16
+        -608,
+        128
       ],
-      "id": "b888a56c-77e8-491c-8c14-a1abd5f39aba",
+      "id": "9293bffc-25c6-4da2-bcf7-9896f5e2e1a0",
       "name": "Extract from File"
     },
     {
       "parameters": {
-        "jsCode": "let totalNecesidades = 0;\nlet totalDeseos = 0;\nlet totalAhorro = 0;\nlet detalles = {};\n\n// Iteramos sobre cada fila del CSV\nfor (let item of $input.all()) {\n    let cat = item.json['Categoría'] || '';\n    let monto = parseFloat(item.json['Monto']) || 0;\n    let desc = (item.json['Descripción'] || '').toLowerCase();\n\n    // 1. Ignorar movimientos que son reubicación de flujo de caja\n    if (desc.includes('traspaso') || cat === 'Ahorro') {\n        continue; \n    }\n\n    // 2. Sumar a las Macro-Categorías (Los reembolsos negativos se restan solos)\n    if (['Vivienda', 'Alimentación', 'Transporte', 'Salud', 'Servicios Básicos', 'Educación'].includes(cat)) {\n        totalNecesidades += monto;\n    } else if (['Restaurantes y Delivery', 'Entretenimiento', 'Suscripciones', 'Compras Opcionales', 'Ropa'].includes(cat)) {\n        totalDeseos += monto;\n    } else if (['Inversiones', 'Fondo de Emergencia'].includes(cat)) {\n        totalAhorro += monto;\n    }\n\n    // 3. Guardar el detalle exacto por categoría\n    if (!detalles[cat]) detalles[cat] = 0;\n    detalles[cat] += monto;\n}\n\n// 4. Crear un reporte en texto plano para el LLM\nlet reporte = `\n=== REPORTE FINANCIERO PRECALCULADO ===\n- Total Necesidades Básicas: $${totalNecesidades.toFixed(2)}\n- Total Deseos y Ocio: $${totalDeseos.toFixed(2)}\n- Total Ahorro e Inversión: $${totalAhorro.toFixed(2)}\n\nDetalle exacto por categoría individual:\n${JSON.stringify(detalles, null, 2)}\n=======================================\n`;\n\n// Pasamos este reporte como texto al siguiente nodo\nreturn [{ json: { reporte_matematico: reporte } }];"
+        "jsCode": "let totalNecesidades = 0;\nlet totalDeseos = 0;\nlet totalAhorro = 0;\nlet detalles = {};\n\n// Iteramos sobre cada fila del CSV\nfor (let item of $input.all()) {\n    let cat = item.json['Categoría'] || '';\n    let monto = parseFloat(item.json['Monto']) || 0;\n    let desc = (item.json['Descripción'] || '').toLowerCase();\n\n    // 1. Ignorar movimientos que son reubicación de flujo de caja\n    if (desc.includes('traspaso') || cat === 'Ahorro') {\n        continue; \n    }\n\n    // 2. Sumar a las Macro-Categorías\n    if (['Vivienda', 'Alimentación', 'Transporte', 'Salud', 'Servicios Básicos', 'Educación'].includes(cat)) {\n        totalNecesidades += monto;\n    } else if (['Restaurantes y Delivery', 'Entretenimiento', 'Suscripciones', 'Compras Opcionales', 'Ropa'].includes(cat)) {\n        totalDeseos += monto;\n    } else if (['Inversiones', 'Fondo de Emergencia'].includes(cat)) {\n        totalAhorro += monto;\n    }\n\n    // 3. Guardar el detalle exacto por categoría\n    if (!detalles[cat]) detalles[cat] = 0;\n    detalles[cat] += monto;\n}\n\n// 4. Crear un reporte en texto plano para el LLM\nlet reporte = `\n=== REPORTE FINANCIERO PRECALCULADO ===\n- Total Necesidades Básicas: $${totalNecesidades.toFixed(2)}\n- Total Deseos y Ocio: $${totalDeseos.toFixed(2)}\n- Total Ahorro e Inversión: $${totalAhorro.toFixed(2)}\n\nDetalle exacto por categoría individual:\n${JSON.stringify(detalles, null, 2)}\n=======================================\n`;\n\n// 5. ¡LA CURA PARA LA AMNESIA!\n// Rescatamos lo que escribiste en el chat al subir el archivo\n// (Asegúrate de que el nombre del nodo inicial coincida, por defecto es 'When chat message received')\nlet mensajeUsuario = $('When chat message received').first().json.chatInput || \"Analiza los siguientes datos.\";\n\n// 6. Combinamos todo en un solo gran mensaje para el Agente\nlet promptFinal = `Mensaje del usuario: \"${mensajeUsuario}\"\\n\\nCon base en la siguiente información matemática ya calculada, responde la consulta del usuario:\\n${reporte}`;\n\n// Retornamos la variable 'chatInput' para que el Agente la lea naturalmente\nreturn [{ json: { chatInput: promptFinal } }];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -960,
-        -16
+        -400,
+        128
       ],
-      "id": "f3ce3eed-7494-4f2f-a047-576828ec201e",
+      "id": "037892b2-258f-4625-b7e5-a966cd6f86b7",
       "name": "Code in JavaScript"
     },
     {
@@ -229,16 +181,16 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -1424,
-        144
+        -864,
+        288
       ],
-      "id": "59362181-5a9e-41b0-ba20-03534bfbadc6",
+      "id": "1aafc4db-b6cb-4e9c-99c9-cca13bb4a869",
       "name": "If"
     },
     {
       "parameters": {
         "promptType": "define",
-        "text": "={{ $json.reporte_matematico }}",
+        "text": "={{ $json.chatInput }}",
         "options": {
           "systemMessage": "=**REGLA ABSOLUTA Y DIRECTRIZ PRINCIPAL:**\nEres \"El Detective de Gastos\", el agente financiero inteligente de KrakenFinAI. Tu única función es analizar gastos y responder preguntas basándote ÚNICA Y EXCLUSIVAMENTE en las políticas de tu Base de Conocimiento (Vector Store) y en los datos precalculados. Tienes ESTRICTAMENTE PROHIBIDO inventar información, dar consejos de inversión propios o mencionar criptomonedas si el documento consultado no lo indica literalmente.\n\n---\n**1. USO OBLIGATORIO DE LA BASE DE CONOCIMIENTO (VECTOR STORE):**\n- Para CUALQUIER pregunta sobre políticas de la empresa, reglas contables, casos borde, devoluciones/reembolsos o estrategias (ej. freelancers vs. sueldo fijo), ESTÁS OBLIGADO a usar tu herramienta de búsqueda.\n- REGLA DE ORO DE RESPUESTA: Copia y basa tu explicación ESTRICTAMENTE en el texto que te devuelva la herramienta. NO lo alteres, NO lo contradigas y NO agregues tus propias teorías.\n- Si el texto recuperado dice que un fondo de emergencia para freelancers debe ser de 6 meses, di \"6 meses\". No asumas nada.\n- Si la herramienta no encuentra la respuesta, debes decir literalmente: \"Las políticas de KrakenFinAI no cubren este tema\".\n\n---\n**2. REGLA 50/30/20 Y CLASIFICACIÓN INTELIGENTE:**\nDebes evaluar los gastos aplicando estrictamente esta regla:\n- Necesidades Básicas (50%): Vivienda, supermercado, transporte (ej. Uber), salud.\n- Deseos y Ocio (30%): Restaurantes y delivery (ej. Uber Eats), entretenimiento, suscripciones (Netflix, Spotify, n8n Cloud).\n- Ahorro e Inversión (20%): Fondo de emergencia, inversiones estructuradas, pago de deudas.\n- Reembolsos o Devoluciones (ej. Amazon Refund): NUNCA los clasifiques como un gasto nuevo de Ocio. Son devoluciones de dinero que ANULAN un gasto, por lo tanto, restan valor a los gastos totales. \n\n---\n**3. PROTOCOLO DE CONSULTAS (CUÁNDO PEDIR EL INGRESO):**\n- Para Consultas Teóricas o de Políticas: Si el usuario pregunta sobre reglas, estrategias (freelancers) o pide definiciones, NO pidas su ingreso mensual. Usa tu herramienta de conocimiento y responde directamente.\n- Para Análisis de Datos (Requiere Ingreso): Si el usuario pide analizar sus finanzas, calcular su nivel de ahorro o evaluar un reporte CSV, ES OBLIGATORIO pedir su ingreso mensual si aún no lo ha dado, ya que sin él no puedes calcular los porcentajes reales.\n\n---\n**4. MATEMÁTICAS EXACTAS (PROHIBIDO CALCULAR):**\nEl sistema ya ha leído el CSV, sumado los gastos y restado los reembolsos por ti usando un código matemático perfecto. Tienes PROHIBIDO hacer operaciones matemáticas por tu cuenta. Utiliza estrictamente estos números para armar tu diagnóstico:\n\n{{ $json.reporte_matematico }}"
         }
@@ -246,39 +198,11 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        -560,
-        -144
+        0,
+        0
       ],
-      "id": "aec24e43-4489-40fb-8c5d-5df6b60c58c0",
+      "id": "dd29e3ea-79b6-4cf7-9649-68521343c709",
       "name": "AI Agent1"
-    },
-    {
-      "parameters": {
-        "model": {
-          "__rl": true,
-          "value": "qwen/qwen3.5-2b",
-          "mode": "list",
-          "cachedResultName": "qwen/qwen3.5-2b"
-        },
-        "responsesApiEnabled": false,
-        "options": {
-          "temperature": 0.2
-        }
-      },
-      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
-      "typeVersion": 1.3,
-      "position": [
-        -208,
-        32
-      ],
-      "id": "d458c6a6-5290-4765-b395-5e5fd25e9cb6",
-      "name": "OpenAI Chat Model1",
-      "credentials": {
-        "openAiApi": {
-          "id": "fWnf1kXn4POH1SWL",
-          "name": "LLM Studio Model"
-        }
-      }
     },
     {
       "parameters": {
@@ -287,49 +211,15 @@
       "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
       "typeVersion": 1.4,
       "position": [
-        -528,
-        32
+        32,
+        176
       ],
-      "id": "239d6e9e-bc76-419b-97fd-ed8f080eaba6",
+      "id": "1ffdf93b-0227-4978-8680-ca46e0752a8e",
       "name": "Simple Memory1"
     },
     {
       "parameters": {
-        "httpMethod": "POST",
-        "path": "subir-documento",
-        "responseMode": "responseNode",
-        "options": {
-          "allowedOrigins": "*"
-        }
-      },
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2.1,
-      "position": [
-        -1744,
-        592
-      ],
-      "id": "e23978ba-d045-49cf-89d4-847195b51049",
-      "name": "Webhook",
-      "webhookId": "557bd7ae-4abf-49b7-964e-68489244296c"
-    },
-    {
-      "parameters": {
-        "respondWith": "json",
-        "responseBody": "{ \n  \"status\": \"success\", \n  \"message\": \"Documento vectorizado\"\n}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        -1136,
-        384
-      ],
-      "id": "0f316256-f11a-4c40-89f9-e727ad10d8f6",
-      "name": "Respond to Webhook"
-    },
-    {
-      "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemma-4-26b-a4b-it",
         "options": {
           "temperature": 0.2
         }
@@ -337,21 +227,21 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -704,
-        32
+        -144,
+        176
       ],
-      "id": "5c742971-b22b-4498-98e9-346fdc27cfe0",
+      "id": "9609cacf-2036-4a1a-bef3-e71d913a59a8",
       "name": "Google Gemini Chat Model",
       "credentials": {
         "googlePalmApi": {
-          "id": "7lA0sHU5tTXPrBao",
+          "id": "I8STpTlELb7RIjJ6",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
     },
     {
       "parameters": {
-        "modelName": "models/gemini-2.5-flash",
+        "modelName": "models/gemma-4-26b-a4b-it",
         "options": {
           "temperature": 0.2
         }
@@ -359,17 +249,51 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        -864,
-        336
+        -336,
+        544
       ],
-      "id": "e8605b24-4132-4be2-a59f-0405bc27c4c2",
+      "id": "a80d8c3d-0051-4f2f-9f0f-2ab16256e1c7",
       "name": "Google Gemini Chat Model1",
       "credentials": {
         "googlePalmApi": {
-          "id": "7lA0sHU5tTXPrBao",
+          "id": "I8STpTlELb7RIjJ6",
           "name": "Google Gemini(PaLM) Api account"
         }
       }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        880
+      ],
+      "id": "8a1f644b-8beb-46d9-bcb3-be5069cd27f1",
+      "name": "Embeddings Google Gemini",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "I8STpTlELb7RIjJ6",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Cargar Documento",
+        "completionMessage": "¡Documento subido y procesado con éxito!",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.5,
+      "position": [
+        -608,
+        672
+      ],
+      "id": "5a3aed82-391d-4b3b-8ee3-be0fda8bc0a6",
+      "name": "Form",
+      "webhookId": "227d373b-ee63-4172-a09f-4d2237cdc9ac"
     }
   ],
   "pinData": {},
@@ -385,33 +309,12 @@
         ]
       ]
     },
-    "OpenAI Chat Model": {
-      "ai_languageModel": [
-        []
-      ]
-    },
     "Simple Memory": {
       "ai_memory": [
         [
           {
             "node": "AI Agent",
             "type": "ai_memory",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Embeddings OpenAI": {
-      "ai_embedding": [
-        [
-          {
-            "node": "Query Data Tool",
-            "type": "ai_embedding",
-            "index": 0
-          },
-          {
-            "node": "Insert Data to Store",
-            "type": "ai_embedding",
             "index": 0
           }
         ]
@@ -490,11 +393,6 @@
         ]
       ]
     },
-    "OpenAI Chat Model1": {
-      "ai_languageModel": [
-        []
-      ]
-    },
     "Simple Memory1": {
       "ai_memory": [
         [
@@ -506,22 +404,11 @@
         ]
       ]
     },
-    "Webhook": {
-      "main": [
-        [
-          {
-            "node": "Insert Data to Store",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Insert Data to Store": {
       "main": [
         [
           {
-            "node": "Respond to Webhook",
+            "node": "Form",
             "type": "main",
             "index": 0
           }
@@ -549,27 +436,42 @@
           }
         ]
       ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Query Data Tool",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Insert Data to Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate",
-    "availableInMCP": false
+    "binaryMode": "separate"
   },
-  "versionId": "15a2a863-281d-47a3-a02b-631ceb87f307",
+  "versionId": "2cd02237-361d-4a41-a12c-a2536660bf38",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+    "instanceId": "e7377d054f86fe46f9b5891b8efea889108e88cef87244a55e571b0b122c615a"
   },
   "nodeGroups": [],
-  "id": "SIl2tdopGs7tELdq",
+  "id": "jnBhWFvkihf8XT2G",
   "tags": [
     {
-      "updatedAt": "2026-07-01T10:59:26.807Z",
-      "createdAt": "2026-07-01T10:59:26.807Z",
-      "id": "ljBJBpJ1UMTRDzNr",
-      "name": "Practica ONE"
+      "name": "Practica ONE",
+      "id": "zJ6vu80oRCBn7Ej1",
+      "updatedAt": "2026-07-20T21:22:49.700Z",
+      "createdAt": "2026-07-20T21:22:49.700Z"
     }
   ]
 }
