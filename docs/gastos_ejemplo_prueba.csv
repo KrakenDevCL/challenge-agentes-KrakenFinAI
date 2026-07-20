@@ -1,0 +1,12 @@
+Fecha,Descripción,Categoría,Monto,Método de Pago
+2026-07-01,Supermercado Lider,Alimentación,150.5,Tarjeta de Débito
+2026-07-02,Netflix,Suscripciones,12.99,Tarjeta de Crédito
+2026-07-03,Uber,Transporte,8.5,Tarjeta de Crédito
+2026-07-05,Uber Eats,Restaurantes y Delivery,25.0,Tarjeta de Crédito
+2026-07-10,Pago Alquiler,Vivienda,600.0,Transferencia
+2026-07-12,Farmacia Cruz Verde,Salud,45.0,Tarjeta de Débito
+2026-07-15,Cineplanet,Entretenimiento,18.0,Tarjeta de Débito
+2026-07-16,Traspaso a cuenta,Ahorro,200.0,Transferencia
+2026-07-20,Amazon Refund,Compras Opcionales,-15.0,Tarjeta de Crédito
+2026-07-22,Spotify,Suscripciones,9.99,Tarjeta de Crédito
+2026-07-25,Compra ETF S&P500,Inversiones,150.0,Transferencia

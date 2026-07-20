@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KrakenFinAI | Panel Inteligente</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #8b5cf6;       
+            --primary-hover: #a855f7; 
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); 
+            --glass-bg: rgba(30, 41, 59, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: 280px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            z-index: 10;
+        }
+
+        .brand {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 50px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        .brand-icon {
+            font-size: 28px;
+        }
+
+        .menu-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-muted);
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            transform: translateX(5px);
+        }
+
+        .menu-btn.active {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            color: var(--primary);
+            box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.1);
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MAGIA DE CENTRADO AQUÍ */
+        .tab-content {
+            display: none;
+            width: 100%;
+            max-width: 900px; /* Limita el ancho del contenido */
+            margin: 0 auto; /* Centra horizontalmente */
+            height: 100%;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Centra verticalmente en la pantalla */
+        }
+
+        h1 {
+            color: #ffffff;
+            margin-top: 0;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* --- TARJETAS --- */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            width: 100%; /* Toma todo el ancho permitido por max-width */
+        }
+
+        /* --- ZONA DE SUBIDA DE ARCHIVOS --- */
+        .upload-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(139, 92, 246, 0.4);
+            border-radius: 16px;
+            padding: 50px 20px;
+            text-align: center;
+            background-color: rgba(15, 23, 42, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .upload-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .upload-container:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+        }
+
+        .upload-container:hover::before {
+            opacity: 1;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.6));
+        }
+
+        .upload-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .upload-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            position: relative;
+        }
+
+        .upload-btn-real {
+            display: none;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #6d28d9 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-weight: 600;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(109, 40, 217, 0.4);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.6);
+        }
+
+        /* --- IFRAME DEL CHAT --- */
+        .chat-container-inline {
+            width: 100%;
+            height: calc(100vh - 120px); /* Ajustado para mejor centrado vertical */
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            background-color: transparent; 
+            overflow: hidden;
+        }
+
+        #file-name-display {
+            margin-top: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(139, 92, 246, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            display: none; 
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🦑</span> KrakenFinAI
+        </div>
+        
+        <button class="menu-btn active" onclick="switchTab(event, 'tab-inicio')">
+            <span>🏠</span> Panel Central
+        </button>
+        <button class="menu-btn" onclick="switchTab(event, 'tab-chat')">
+            <span>💬</span> Detective de Gastos
+        </button>
+        <button class="menu-btn" onclick="switchTab(event, 'tab-knowledge')">
+            <span>🧠</span> Entrenamiento IA
+        </button>
+    </div>
+
+    <div class="main-content">
+
+        <!-- PESTAÑA 1: INICIO -->
+        <div id="tab-inicio" class="tab-content active">
+            <h1>Bienvenido, Usuario</h1>
+            <div class="card">
+                <p>Estás dentro del núcleo de <strong>KrakenFinAI</strong>. Desde aquí puedes ejecutar auditorías de gastos en tiempo real y gestionar el cerebro de tu asistente financiero.</p>
+                <p>Navega a la sección del <strong>Detective de Gastos</strong> para analizar tus reportes CSV, o utiliza el <strong>Entrenamiento IA</strong> para actualizar las reglas de negocio, políticas y normativas.</p>
+            </div>
+        </div>
+
+        <!-- PESTAÑA 2: EL CHATBOT -->
+        <div id="tab-chat" class="tab-content">
+            <iframe 
+                class="chat-container-inline" 
+                src="http://localhost:5678/webhook/046b3b4a-863c-405d-a866-a1b2e6fd5ed1/chat"
+                allow="clipboard-read; clipboard-write">
+            </iframe>
+        </div>
+
+        <!-- PESTAÑA 3: SUBIDA A LA BASE DE CONOCIMIENTO -->
+        <div id="tab-knowledge" class="tab-content">
+            <h1>Alimentar Base de Conocimiento</h1>
+            <div class="card">
+                <p>Sube documentos PDF, normativas en TXT o matrices de clasificación en CSV. El modelo de lenguaje procesará y vectorizará esta información en segundos.</p>
+                
+                <form id="uploadForm" onsubmit="handleUpload(event)">
+                    <label for="file-upload" class="upload-container" id="dropzone">
+                        <div class="upload-icon">📂</div>
+                        <div class="upload-title">Arrastra tus archivos aquí o haz clic para buscar</div>
+                        <div class="upload-subtitle">Soporta PDF, CSV, TXT (Max 10MB)</div>
+                        <input type="file" id="file-upload" class="upload-btn-real" accept=".pdf,.csv,.txt" onchange="updateFileName()">
+                    </label>
+                    
+                    <div id="file-name-display"></div>
+                    
+                    <button type="submit" class="submit-btn">Vectorizar Documento</button>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function switchTab(event, tabId) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function updateFileName() {
+            const input = document.getElementById('file-upload');
+            const display = document.getElementById('file-name-display');
+            if(input.files.length > 0) {
+                display.style.display = 'flex';
+                display.innerHTML = `<span>📄</span> ${input.files[0].name}`;
+            } else {
+                display.style.display = 'none';
+            }
+        }
+
+        async function handleUpload(event) {
+            event.preventDefault();
+            const input = document.getElementById('file-upload');
+            const btn = document.querySelector('.submit-btn');
+
+            if(input.files.length === 0) {
+                alert("Por favor, selecciona un archivo primero.");
+                return;
+            }
+            
+            // 1. Efectos visuales de carga
+            const originalText = btn.innerText;
+            btn.innerText = "Transfiriendo y vectorizando...";
+            btn.style.opacity = "0.7";
+            btn.disabled = true;
+
+            // 2. Preparar el archivo para enviarlo
+            const formData = new FormData();
+            // n8n por defecto busca el archivo en el campo llamado "data"
+            formData.append('data', input.files[0]); 
+
+            try {
+                // 3. Enviar al Webhook de n8n (REEMPLAZA ESTA URL)
+                const webhookUrl = 'http://localhost:5678/webhook/subir-documento';
+                
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    alert(`¡Éxito! El archivo "${input.files[0].name}" ha sido indexado en la base de datos vectorial y la IA ya lo aprendió.`);
+                } else {
+                    alert("Hubo un problema al procesar el documento. Revisa tu n8n.");
+                }
+            } catch (error) {
+                console.error("Error de conexión:", error);
+                alert("Error de red: No se pudo contactar al servidor de n8n.");
+            } finally {
+                // 4. Restaurar la interfaz
+                btn.innerText = originalText;
+                btn.style.opacity = "1";
+                btn.disabled = false;
+                input.value = "";
+                document.getElementById('file-name-display').style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
